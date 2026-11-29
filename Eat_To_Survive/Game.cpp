@@ -10,6 +10,7 @@ void Game::initWindow()
 {
 	this->videoMode = sf::VideoMode({ 800, 600 });
 	this->window = new sf::RenderWindow(videoMode, "Eat to survive", sf::Style::Close | sf::Style::Titlebar);
+	this->window->setFramerateLimit(60);
 }
 
 Game::Game()
@@ -40,13 +41,14 @@ void Game::pollEvents()
 void Game::update()
 {
 	this->pollEvents();
+	this->player.update();
 }
 
 void Game::render()
 {
 	this->window->clear();
 
-
+	this->player.render(this->window);
 
 	this->window->display();
 }
