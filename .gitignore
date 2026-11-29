@@ -1,0 +1,16 @@
+# Visual Studio
+.vs/
+.vscode/
+
+# Build output
+bin/
+obj/
+Debug/
+Release/
+
+# Environment files
+.env
+.env.*
+
+# Dependencies
+node_modules/
