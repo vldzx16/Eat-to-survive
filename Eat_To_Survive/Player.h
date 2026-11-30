@@ -20,8 +20,11 @@ public:
 	Player(float x = 0.f, float y = 0.f);
 	~Player();
 	
-	const sf::RectangleShape getShape() const;
+	sf::RectangleShape& getShape();
 
+	void takeDamage(const int amount);
+	const int getHp();
+	const int getMaxHp();
 	void updateInput();
 	void handleWindowBounds(const sf::RenderTarget* target);
 	void update(const sf::RenderTarget* target);

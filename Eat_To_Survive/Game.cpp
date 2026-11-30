@@ -9,6 +9,8 @@ void Game::initVars()
 	this->maxBalls = 8;
 	this->maxBombBalls = 4;
 	this->maxTotalBalls = 12;
+	this->points = 0;
+	this->damage = 1;
 }
 
 void Game::initWindow()
@@ -18,10 +20,31 @@ void Game::initWindow()
 	this->window->setFramerateLimit(60);
 }
 
-Game::Game()
+void Game::initFont()
+{
+	if (!this->font.openFromFile("Fonts/Tiny5.ttf"))
+	{
+		std::cout << ":: ERROR >> FONT NOT INITIALIZED >> Fonts/Tiny5.ttf >> Game::initFont() ::" << std::endl;
+	}
+}
+
+void Game::initText()
+{
+	this->uiText.setFillColor(sf::Color::White);
+	this->uiText.setCharacterSize(32);
+
+	this->endGameText.setFillColor(sf::Color::Red);
+	this->endGameText.setCharacterSize(42);
+	this->endGameText.setPosition(sf::Vector2f(20.f, this->window->getSize().y / 2));
+	this->endGameText.setString("GAME OVER! PRESS ESCAPE TO EXIT.");
+}
+
+Game::Game() : uiText(this->font), endGameText(this->font)
 {
 	this->initVars();
-	this->initWindow();
+	this->initWindow(); 
+	this->initFont();
+	this->initText();
 }
 
 Game::~Game()
@@ -29,9 +52,14 @@ Game::~Game()
 	delete this->window;
 }
 
+const bool& Game::getEndGame() const
+{
+	return this->endGame;
+}
+
 const bool Game::running() const
 {
-	return this->window->isOpen();
+	return (this->window->isOpen());
 }
 
 void Game::pollEvents()
@@ -99,6 +127,9 @@ void Game::checkCollisions()
 		if (this->player.getShape().getGlobalBounds().findIntersection(this->Balls[i].getShape().getGlobalBounds()))
 		{
 			this->Balls.erase(this->Balls.begin() + i);
+			this->points++;
+
+			this->player.getShape().setSize(sf::Vector2f(this->player.getShape().getSize().x + 1.f, this->player.getShape().getSize().y + 1.f));
 		}
 	}
 	for (int i = 0; i < this->BombBalls.size(); i++)
@@ -106,6 +137,12 @@ void Game::checkCollisions()
 		if (this->player.getShape().getGlobalBounds().findIntersection(this->BombBalls[i].getShape().getGlobalBounds()))
 		{
 			this->BombBalls.erase(this->BombBalls.begin() + i);
+			this->player.takeDamage(this->damage);
+
+			if (this->player.getHp() == 0)
+				this->endGame = true;
+
+			std::cout << this->player.getHp() << std::endl;
 		}
 	}
 }
@@ -117,13 +154,31 @@ void Game::updateCollision()
 	this->checkCollisions();
 }
 
+void Game::updateText()
+{
+	std::stringstream ss;
+	ss << " Points: " << this->points << "\n"
+		<< " Health: " << this->player.getHp() << " / " << this->player.getMaxHp();
+
+	this->uiText.setString(ss.str());
+}
+
+void Game::renderUi(sf::RenderTarget* target)
+{
+	target->draw(this->uiText);
+}
+
 void Game::update()
 {
 	this->pollEvents();
 
-	this->spawnBalls();
-	this->player.update(this->window);
-	this->updateCollision();
+	if (this->endGame == false)
+	{
+		this->spawnBalls();
+		this->player.update(this->window);
+		this->updateCollision();
+		this->updateText();
+	}
 }
 
 void Game::render()
@@ -133,6 +188,14 @@ void Game::render()
 	this->player.render(this->window);
 
 	this->renderBalls();
+	//Render ui
+
+	this->renderUi(this->window);
+
+	if (this->endGame == true)
+	{
+		this->window->draw(this->endGameText);
+	}
 
 	this->window->display();
 }
