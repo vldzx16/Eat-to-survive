@@ -3,7 +3,7 @@
 void Player::initVars()
 {
 	this->movementSpeed = 5.f;
-	this->MAX_HP = 10;
+	this->MAX_HP = 5;
 	this->hp = MAX_HP;
 }
 
@@ -28,9 +28,27 @@ Player::~Player()
 
 }
 
-const sf::RectangleShape Player::getShape() const
+sf::RectangleShape& Player::getShape()
 {
 	return this->sprite;
+}
+
+void Player::takeDamage(const int amount)
+{
+	if (this->hp >= 1)
+		this->hp -= amount;
+	else
+		return;
+}
+
+const int Player::getHp()
+{
+	return this->hp;
+}
+
+const int Player::getMaxHp()
+{
+	return this->MAX_HP;
 }
 
 void Player::updateInput()
