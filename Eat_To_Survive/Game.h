@@ -1,7 +1,12 @@
 #pragma once
 
 #include <ctime>
+#include <vector>
+#include <iostream>
+
 #include "Player.h"
+#include "Ball.h"
+#include "BombBall.h"
 
 class Game
 {
@@ -13,6 +18,15 @@ private:
 
 	// Initializes the player object
 	Player player;
+
+	std::vector<Ball> Balls;
+	std::vector<BombBall> BombBalls;
+
+	float spawnTimerMax;
+	float spawnTimer;
+	int maxBalls;
+	int maxBombBalls;
+	int maxTotalBalls;
 
 	// Initializing functions
 	void initVars();
@@ -28,6 +42,10 @@ public:
 	void pollEvents();
 
 	// Main logic functions
+	void spawnBalls();
+	void renderBalls();
+	void checkCollisions();
+	void updateCollision();
 	void update();
 	void render();
 };

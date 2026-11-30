@@ -9,16 +9,22 @@ class Player
 {
 private:
 	sf::RectangleShape sprite;
+
 	float movementSpeed;
+	int hp;
+	int MAX_HP;
 
 	void initVars();
 	void initSprite();
 public:
 	Player(float x = 0.f, float y = 0.f);
 	~Player();
+	
+	const sf::RectangleShape getShape() const;
 
 	void updateInput();
-	void update();
+	void handleWindowBounds(const sf::RenderTarget* target);
+	void update(const sf::RenderTarget* target);
 	void render(sf::RenderTarget* target);
 };
 
