@@ -1,5 +1,11 @@
 #include "Player.h"
 
+void Player::initTextures()
+{
+	this->sprite_lw.loadFromFile("Textures/Player/sprite_lw.png");
+	this->sprite_rw.loadFromFile("Textures/Player/sprite_rw.png");
+}
+
 void Player::initVars()
 {
 	this->movementSpeed = 5.f;
@@ -9,16 +15,17 @@ void Player::initVars()
 
 void Player::initSprite()
 {
-	this->sprite.setFillColor(sf::Color::Blue);
 	this->sprite.setSize(sf::Vector2f(50.f, 50.f));
-	this->sprite.setOutlineThickness(4.0f);
 	this->sprite.setOutlineColor(sf::Color(20, 37, 61));
+	this->sprite.setOutlineThickness(3.0f);
+	this->sprite.setTexture(&sprite_lw);
 }
 
 Player::Player(float x, float y)
 {
 	this->sprite.setPosition(sf::Vector2f(x, y));
 
+	this->initTextures();
 	this->initVars();
 	this->initSprite();
 }
@@ -57,10 +64,12 @@ void Player::updateInput()
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A))
 	{
 		this->sprite.move(-sf::Vector2f(this->movementSpeed, 0.f));
+		this->sprite.setTexture(&sprite_lw);
 	}
 	else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D))
 	{
 		this->sprite.move(sf::Vector2f(this->movementSpeed, 0.f));
+		this->sprite.setTexture(&sprite_rw);
 	}
 
 

@@ -7,8 +7,8 @@ void Game::initVars()
 	this->spawnTimerMax = 10.f;
 	this->spawnTimer = this->spawnTimerMax;
 	this->maxBalls = 8;
-	this->maxBombBalls = 4;
-	this->maxTotalBalls = 12;
+	this->maxBombBalls = 6;
+	this->maxTotalBalls = 14;
 	this->points = 0;
 	this->damage = 1;
 }
