@@ -10,10 +10,14 @@ class Player
 private:
 	sf::RectangleShape sprite;
 
+	sf::Texture sprite_rw;
+	sf::Texture sprite_lw;
+
 	float movementSpeed;
 	int hp;
 	int MAX_HP;
 
+	void initTextures();
 	void initVars();
 	void initSprite();
 public:
